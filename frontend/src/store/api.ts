@@ -1,4 +1,4 @@
-import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
+﻿import { createApi, fetchBaseQuery } from '@reduxjs/toolkit/query/react';
 import type {
   AcademyDetail,
   AcademySummary,
@@ -30,6 +30,9 @@ export const api = createApi({
       return headers;
     },
   }),
+  keepUnusedDataFor: 300,
+  refetchOnFocus: false,
+  refetchOnReconnect: true,
   tagTypes: ['Progress', 'Passport', 'Mission', 'Academy', 'Lesson', 'Teacher'],
   endpoints: (b) => ({
     login: b.mutation<AuthResponse, { email: string; password: string }>({
@@ -109,3 +112,4 @@ export function errorMessage(err: unknown): string {
   if (e.status === 'FETCH_ERROR') return 'Cannot reach the server. Check your connection and try again.';
   return 'Something went wrong. Please try again.';
 }
+

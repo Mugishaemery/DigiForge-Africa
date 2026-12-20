@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import AuthGuard from '@/components/AuthGuard';
 import { ErrorBox, PageShell, ProgressBar } from '@/components/ui';
@@ -54,9 +54,8 @@ function Dashboard() {
                 <Link key={a.slug} href={`/academies/${a.slug}`} className="card block transition hover:-translate-y-0.5 hover:shadow-stamp">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <p className="text-2xl" aria-hidden>{a.icon}</p>
-                      <h3 className="mt-1 text-lg font-extrabold leading-snug">{a.title}</h3>
-                      <p className="text-sm text-ink-soft">{a.lessonsDone}/{a.lessonsTotal} lessons · {a.missionsPassed}/{a.missionsTotal} missions</p>
+                      <h3 className="text-lg font-extrabold leading-snug">{a.title}</h3>
+                      <p className="mt-1 text-sm text-ink-soft">{a.lessonsDone}/{a.lessonsTotal} lessons · {a.missionsPassed}/{a.missionsTotal} missions</p>
                     </div>
                     <p className="text-2xl font-black">{a.percent}%</p>
                   </div>

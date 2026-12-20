@@ -1,13 +1,10 @@
-'use client';
+﻿'use client';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import { useState } from 'react';
+import { type ComponentType, useState } from 'react';
 import AuthGuard from '@/components/AuthGuard';
 import CoachPanel from '@/components/CoachPanel';
-import CodeMission from '@/components/missions/CodeMission';
-import FactCheckMission from '@/components/missions/FactCheckMission';
-import PhishingMission from '@/components/missions/PhishingMission';
-import SpreadsheetMission from '@/components/missions/SpreadsheetMission';
 import type { MissionProps } from '@/components/missions/types';
 import { ErrorBox, FeedbackList, PageShell, taskLabel } from '@/components/ui';
 import { useT } from '@/lib/i18n';
@@ -15,11 +12,13 @@ import type { SubmitResult, TaskType } from '@/lib/types';
 import { errorMessage, useMissionQuery, useSubmitMissionMutation } from '@/store/api';
 import { useAppSelector } from '@/store/hooks';
 
-const workspaces: Record<TaskType, (p: MissionProps) => JSX.Element> = {
-  'code-fix': CodeMission,
-  spreadsheet: SpreadsheetMission,
-  'fact-check': FactCheckMission,
-  phishing: PhishingMission,
+const loadingWorkspace = () => <p className="card text-sm text-ink-soft">Loading workspace...</p>;
+
+const workspaces: Record<TaskType, ComponentType<MissionProps>> = {
+  'code-fix': dynamic(() => import('@/components/missions/CodeMission'), { loading: loadingWorkspace }),
+  spreadsheet: dynamic(() => import('@/components/missions/SpreadsheetMission'), { loading: loadingWorkspace }),
+  'fact-check': dynamic(() => import('@/components/missions/FactCheckMission'), { loading: loadingWorkspace }),
+  phishing: dynamic(() => import('@/components/missions/PhishingMission'), { loading: loadingWorkspace }),
 };
 
 function MissionView() {
@@ -30,7 +29,7 @@ function MissionView() {
   const [submit, { isLoading: submitting }] = useSubmitMissionMutation();
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [submitError, setSubmitError] = useState('');
-  const [round, setRound] = useState(0); // remounts the workspace on "Try again"
+  const [round, setRound] = useState(0);
 
   async function onSubmit(answer: unknown) {
     setSubmitError('');
@@ -61,7 +60,7 @@ function MissionView() {
         <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
           <div>
             <Link href={`/academies/${m.academy.slug}`} className="text-sm font-bold text-blueprint underline">← {m.academy.title}</Link>
-            <div className="mt-2 flex flex-wrap gap-2">
+            <div className="mt-2 flex flex-wrap gap-3">
               <span className="badge">{taskLabel[m.taskType]}</span>
               <span className="badge">{m.difficulty}</span>
               <span className="badge">Pass mark {m.passScore}%</span>

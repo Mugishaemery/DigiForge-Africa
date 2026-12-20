@@ -1,4 +1,4 @@
-import { Router } from 'express';
+﻿import { Router } from 'express';
 import { requireAuth } from '../middleware/auth';
 import { Academy } from '../models/Academy';
 import { Lesson } from '../models/Lesson';
@@ -20,7 +20,7 @@ router.get(
     ]);
     const lc = new Map(lessonCounts.map((r) => [String(r._id), r.n as number]));
     const mc = new Map(missionCounts.map((r) => [String(r._id), r.n as number]));
-    res.set('Cache-Control', 'public, max-age=60');
+    res.set('Cache-Control', 'public, max-age=300, stale-while-revalidate=600');
     res.json({
       academies: academies.map((a) => ({
         id: String(a._id),

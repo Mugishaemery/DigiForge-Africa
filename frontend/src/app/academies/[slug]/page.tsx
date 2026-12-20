@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import AuthGuard from '@/components/AuthGuard';
@@ -18,7 +18,7 @@ function AcademyView() {
         <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Academies">
           {all.academies.map((a) => (
             <Link key={a.slug} href={`/academies/${a.slug}`} className={`rounded-md border-2 border-ink px-3 py-1.5 text-sm font-bold ${a.slug === slug ? 'bg-ink text-white' : 'bg-white hover:bg-blueprint-light'}`}>
-              <span aria-hidden>{a.icon}</span> {a.title.split(' &')[0]}
+              {a.title.split(' &')[0]}
             </Link>
           ))}
         </div>
@@ -28,8 +28,7 @@ function AcademyView() {
       {data && (
         <>
           <header>
-            <p className="text-4xl" aria-hidden>{data.academy.icon}</p>
-            <h1 className="mt-1 text-3xl font-extrabold">{data.academy.title}</h1>
+            <h1 className="text-3xl font-extrabold">{data.academy.title}</h1>
             <p className="mt-1 max-w-2xl text-ink-soft">{data.academy.description}</p>
           </header>
 
@@ -37,13 +36,13 @@ function AcademyView() {
             <section>
               <h2 className="text-xl font-extrabold">Lessons</h2>
               <ul className="mt-3 space-y-3">
-                {data.lessons.map((l, i) => (
+                {data.lessons.map((l) => (
                   <li key={l.id}>
                     <Link href={`/lessons/${l.id}`} className="card block hover:bg-blueprint-light">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="font-mono text-xs font-bold text-blueprint">Lesson {i + 1} · {l.minutes} min</p>
-                          <h3 className="font-extrabold">{l.title}</h3>
+                          <p className="font-mono text-xs font-bold text-blueprint">{l.minutes} min</p>
+                          <h3 className="mt-0.5 font-extrabold">{l.title}</h3>
                           <p className="text-sm text-ink-soft">{l.summary}</p>
                         </div>
                         {l.completed && <span className="badge !border-leaf !bg-leaf-light !text-leaf">{t('common.completed')}</span>}
@@ -62,11 +61,11 @@ function AcademyView() {
                     <Link href={`/missions/${m.id}`} className="card-stamp block hover:bg-sun-light">
                       <div className="flex items-start justify-between gap-3">
                         <div>
-                          <p className="flex flex-wrap gap-2">
+                          <p className="flex flex-wrap gap-3">
                             <span className="badge">{taskLabel[m.taskType]}</span>
                             <span className="badge">{m.difficulty}</span>
                           </p>
-                          <h3 className="mt-2 text-lg font-extrabold">{m.title}</h3>
+                          <h3 className="mt-1 text-lg font-extrabold">{m.title}</h3>
                           <p className="text-sm text-ink-soft">{m.brief}</p>
                           <p className="mt-2 text-xs font-bold text-blueprint">Skill: {m.skill}</p>
                         </div>

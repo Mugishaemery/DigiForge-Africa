@@ -1,4 +1,4 @@
-import { Academy } from '../models/Academy';
+﻿import { Academy } from '../models/Academy';
 import { Lesson } from '../models/Lesson';
 import { Mission } from '../models/Mission';
 import { Progress } from '../models/Progress';
@@ -78,12 +78,28 @@ export async function getStudentProgress(studentId: string) {
   const academyById = new Map(academies.map((a) => [String(a._id), a]));
   const missionTitle = new Map(missions.map((m) => [String(m._id), m.title]));
 
+  const lessonTotals = new Map<string, number>();
+  const lessonDones = new Map<string, number>();
+  for (const l of lessons) {
+    const aid = String(l.academy);
+    lessonTotals.set(aid, (lessonTotals.get(aid) ?? 0) + 1);
+    if (doneLessons.has(String(l._id))) lessonDones.set(aid, (lessonDones.get(aid) ?? 0) + 1);
+  }
+
+  const missionTotals = new Map<string, number>();
+  const missionPasseds = new Map<string, number>();
+  for (const m of missions) {
+    const aid = String(m.academy);
+    missionTotals.set(aid, (missionTotals.get(aid) ?? 0) + 1);
+    if (passedMissions.has(String(m._id))) missionPasseds.set(aid, (missionPasseds.get(aid) ?? 0) + 1);
+  }
+
   const academyRows = academies.map((a) => {
     const id = String(a._id);
-    const lessonsTotal = lessons.filter((l) => String(l.academy) === id).length;
-    const lessonsDone = lessons.filter((l) => String(l.academy) === id && doneLessons.has(String(l._id))).length;
-    const missionsTotal = missions.filter((m) => String(m.academy) === id).length;
-    const missionsPassed = missions.filter((m) => String(m.academy) === id && passedMissions.has(String(m._id))).length;
+    const lessonsTotal = lessonTotals.get(id) ?? 0;
+    const lessonsDone = lessonDones.get(id) ?? 0;
+    const missionsTotal = missionTotals.get(id) ?? 0;
+    const missionsPassed = missionPasseds.get(id) ?? 0;
     const t = lessonsTotal + missionsTotal;
     return {
       slug: a.slug,
@@ -152,3 +168,4 @@ export async function getStudentProgress(studentId: string) {
     })),
   };
 }
+
