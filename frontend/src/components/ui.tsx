@@ -1,4 +1,4 @@
-import type { FeedbackItem } from '@/lib/types';
+﻿import type { FeedbackItem } from '@/lib/types';
 
 export function ProgressBar({ value, label }: { value: number; label?: string }) {
   const v = Math.max(0, Math.min(100, value));
@@ -9,7 +9,7 @@ export function ProgressBar({ value, label }: { value: number; label?: string })
       aria-valuemin={0}
       aria-valuemax={100}
       aria-label={label ?? 'Progress'}
-      className="h-3 w-full overflow-hidden rounded-full border-2 border-ink bg-white"
+      className="h-3 w-full overflow-hidden rounded-sm border-2 border-ink bg-white"
     >
       <div className="h-full bg-leaf" style={{ width: `${v}%` }} />
     </div>

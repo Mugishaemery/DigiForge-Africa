@@ -1,4 +1,4 @@
-@tailwind base;
+﻿@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -6,7 +6,6 @@
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-paper text-ink antialiased; }
   :focus-visible { outline: 3px solid #2345C7; outline-offset: 2px; }
-  h1, h2, h3 { @apply tracking-tight; }
 }
 
 @layer components {
@@ -18,14 +17,8 @@
   .card-stamp { @apply card shadow-stamp; }
   .input { @apply w-full rounded-md border-2 border-ink/70 bg-white px-3 py-2 text-sm placeholder:text-ink-faint focus:border-blueprint; }
   .label { @apply mb-1 block text-sm font-semibold text-ink-soft; }
-  .badge { @apply inline-flex items-center rounded-full border border-ink/30 bg-white px-2.5 py-0.5 text-xs font-semibold text-ink-soft; }
-  .blueprint-grid {
-    background-color: #0E1B3D;
-    background-image:
-      linear-gradient(rgba(255,255,255,.07) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,.07) 1px, transparent 1px);
-    background-size: 28px 28px;
-  }
+  .badge { @apply inline-flex items-center text-xs font-semibold text-ink-soft; }
+  .blueprint-grid { background-color: #0E1B3D; }
 }
 
 @media (prefers-reduced-motion: reduce) {

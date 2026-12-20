@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 import Link from 'next/link';
 import { useT } from '@/lib/i18n';
 import { useAppSelector } from '@/store/hooks';
@@ -42,9 +42,8 @@ export default function Landing() {
             <p className="mt-4 text-sm text-white/60">For high school students. English and Kinyarwanda. Works on slow connections.</p>
           </div>
 
-          {/* A passport stamp: the thing students actually earn. */}
           <div className="self-center">
-            <div className="rotate-2 rounded-lg border-4 border-sun bg-ink/60 p-6 shadow-[6px_6px_0_0_#F5C400]">
+            <div className="rotate-2 rounded-lg border-4 border-sun bg-ink p-6 shadow-[6px_6px_0_0_#F5C400]">
               <p className="text-sm font-bold text-sun">Skills Passport · verified</p>
               <p className="mt-2 text-2xl font-extrabold">Phishing Detection</p>
               <p className="mt-1 text-white/70">Spotted 5 of 5 red flags and chose the safe response.</p>
@@ -59,15 +58,14 @@ export default function Landing() {
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="max-w-2xl text-3xl font-extrabold">Completing a lesson is not the same as being able to do it.</h2>
+        <h2 className="max-w-2xl text-3xl font-extrabold">Completing a lesson is not the same as being able to do it</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
           Most platforms record that you watched a video. DigiForge records what you can actually do, with the evidence to back it up.
         </p>
         <ol className="mt-8 grid gap-4 md:grid-cols-5">
-          {steps.map(([title, text], i) => (
+          {steps.map(([title, text]) => (
             <li key={title} className="card">
-              <p className="font-mono text-sm font-bold text-blueprint">Step {i + 1}</p>
-              <h3 className="mt-1 text-lg font-extrabold">{title}</h3>
+              <h3 className="text-lg font-extrabold">{title}</h3>
               <p className="mt-1 text-sm text-ink-soft">{text}</p>
             </li>
           ))}
@@ -83,7 +81,7 @@ export default function Landing() {
                 <p className="text-3xl" aria-hidden>{a.icon}</p>
                 <h3 className="mt-2 text-lg font-extrabold leading-snug">{a.title}</h3>
                 <p className="text-sm font-semibold text-blueprint">{a.tag}</p>
-                <p className="mt-3 border-t-2 border-dashed border-ink/30 pt-3 text-sm text-ink-soft">Mission: {a.mission}</p>
+                <p className="mt-3 text-sm text-ink-soft">Mission: {a.mission}</p>
               </article>
             ))}
           </div>
