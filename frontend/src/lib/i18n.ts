@@ -1,4 +1,4 @@
-import { useAppSelector } from '@/store/hooks';
+﻿import { useAppSelector } from '@/store/hooks';
 
 const en = {
   'nav.dashboard': 'Dashboard',
@@ -54,7 +54,7 @@ const en = {
 
 export type TKey = keyof typeof en;
 
-// Kinyarwanda interface strings (first version: ask a Kinyarwanda speaker to review before launch).
+// Kinyarwanda interface strings
 const rw: Record<TKey, string> = {
   'nav.dashboard': 'Ahabanza',
   'nav.academies': 'Ibyiciro',
