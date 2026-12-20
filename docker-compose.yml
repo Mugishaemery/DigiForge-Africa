@@ -1,0 +1,12 @@
+# Local MongoDB only:  docker compose up -d
+services:
+  mongo:
+    image: mongo:7
+    container_name: digiforge-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - digiforge-mongo:/data/db
+volumes:
+  digiforge-mongo:

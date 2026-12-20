@@ -1,0 +1,10 @@
+{
+  "name": "DigiForge Africa",
+  "short_name": "DigiForge",
+  "description": "Learn. Build. Prove. Practical digital skills for African high school students.",
+  "start_url": "/dashboard",
+  "display": "standalone",
+  "background_color": "#F6F7FB",
+  "theme_color": "#0E1B3D",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}

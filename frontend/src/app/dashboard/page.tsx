@@ -1,0 +1,117 @@
+'use client';
+import Link from 'next/link';
+import AuthGuard from '@/components/AuthGuard';
+import { ErrorBox, PageShell, ProgressBar } from '@/components/ui';
+import { useT } from '@/lib/i18n';
+import { errorMessage, useProgressQuery } from '@/store/api';
+import { useAppSelector } from '@/store/hooks';
+
+function Stat({ value, label }: { value: string | number; label: string }) {
+  return (
+    <div className="card">
+      <p className="text-4xl font-black">{value}</p>
+      <p className="mt-1 text-sm font-semibold text-ink-soft">{label}</p>
+    </div>
+  );
+}
+
+function Dashboard() {
+  const t = useT();
+  const user = useAppSelector((s) => s.auth.user);
+  const { data, isLoading, error } = useProgressQuery();
+
+  return (
+    <PageShell>
+      <h1 className="text-3xl font-extrabold">{t('dash.welcome')}, {user?.name.split(' ')[0]}</h1>
+
+      {isLoading && <p className="mt-6 text-ink-soft">{t('common.loading')}</p>}
+      {error && <div className="mt-6"><ErrorBox message={errorMessage(error)} /></div>}
+
+      {data && (
+        <>
+          <div className="mt-6 grid grid-cols-2 gap-4 md:grid-cols-4">
+            <Stat value={data.stats.missionsCompleted} label={t('dash.missions')} />
+            <Stat value={data.stats.skillsEarned} label={t('dash.skills')} />
+            <Stat value={data.stats.streakDays} label={t('dash.streak')} />
+            <Stat value={`${data.stats.progressPercent}%`} label={t('dash.progress')} />
+          </div>
+
+          {data.recommended && (
+            <section className="card-stamp mt-8 flex flex-wrap items-center justify-between gap-4 bg-sun-light">
+              <div>
+                <h2 className="text-sm font-bold text-ink-soft">{t('dash.continue')}</h2>
+                <p className="text-xl font-extrabold">{data.recommended.title}</p>
+                <p className="text-sm text-ink-soft">{data.recommended.reason}</p>
+              </div>
+              <Link href={`/missions/${data.recommended.missionId}`} className="btn-primary">{t('common.continue')}</Link>
+            </section>
+          )}
+
+          <section className="mt-10">
+            <h2 className="text-2xl font-extrabold">{t('dash.academies')}</h2>
+            <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              {data.academies.map((a) => (
+                <Link key={a.slug} href={`/academies/${a.slug}`} className="card block transition hover:-translate-y-0.5 hover:shadow-stamp">
+                  <div className="flex items-start justify-between gap-3">
+                    <div>
+                      <p className="text-2xl" aria-hidden>{a.icon}</p>
+                      <h3 className="mt-1 text-lg font-extrabold leading-snug">{a.title}</h3>
+                      <p className="text-sm text-ink-soft">{a.lessonsDone}/{a.lessonsTotal} lessons · {a.missionsPassed}/{a.missionsTotal} missions</p>
+                    </div>
+                    <p className="text-2xl font-black">{a.percent}%</p>
+                  </div>
+                  <div className="mt-3"><ProgressBar value={a.percent} label={a.title} /></div>
+                </Link>
+              ))}
+            </div>
+          </section>
+
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <section>
+              <h2 className="text-xl font-extrabold">{t('dash.gaps')}</h2>
+              {data.gaps.length === 0 ? (
+                <p className="mt-2 text-sm text-ink-soft">No open gaps. Every mission you have tried is passed.</p>
+              ) : (
+                <ul className="mt-3 space-y-2">
+                  {data.gaps.map((g) => (
+                    <li key={g.missionId}>
+                      <Link href={`/missions/${g.missionId}`} className="card flex items-center justify-between !py-3 hover:bg-blueprint-light">
+                        <span className="font-bold">{g.title}</span>
+                        <span className="badge">best {g.bestScore}%</span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+            <section>
+              <h2 className="text-xl font-extrabold">{t('dash.recent')}</h2>
+              {data.recent.length === 0 ? (
+                <p className="mt-2 text-sm text-ink-soft">Nothing yet. Pick an academy and start your first mission.</p>
+              ) : (
+                <ul className="mt-3 space-y-2">
+                  {data.recent.map((r, i) => (
+                    <li key={i} className="card flex items-center justify-between !py-3 text-sm">
+                      <span className="font-bold">{r.title}</span>
+                      <span className={`badge ${r.passed ? '!border-leaf !bg-leaf-light !text-leaf' : '!border-brick !bg-brick-light !text-brick'}`}>
+                        {r.score}% · {r.passed ? t('common.passed') : t('common.notYet')}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          </div>
+        </>
+      )}
+    </PageShell>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <AuthGuard>
+      <Dashboard />
+    </AuthGuard>
+  );
+}
