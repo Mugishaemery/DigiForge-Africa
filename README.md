@@ -2,7 +2,7 @@
 
 An AI-assisted, evidence-based digital skills platform for African high school students. Instead of recording that a student *finished a lesson*, DigiForge records what the student can *actually do*: the **Proof-of-Skill Learning System**.
 
-**Category:** EdTech / AI / Digital Skills Â· **Stack:** Next.js, TypeScript, Tailwind CSS, Redux Toolkit, Node.js, Express.js, MongoDB (Mongoose)
+**Category:** EdTech / AI / Digital Skills · **Stack:** Next.js, TypeScript, Tailwind CSS, Redux Toolkit, Node.js, Express.js, MongoDB (Mongoose)
 
 ## 1. Overview
 
@@ -18,7 +18,7 @@ An AI-assisted, evidence-based digital skills platform for African high school s
 |---|---|
 | Register / login, JWT, roles (student, teacher, admin) | Done |
 | Student dashboard: missions, skills, streak, progress, recommended next step, skill gaps | Done |
-| 4 academies, 8 lessons, 4 interactive missions (code, spreadsheet, evidence check, phishing simulation) | Done |
+| 4 academies, 12 lessons, 4 interactive missions (code, spreadsheet, evidence check, phishing simulation) | Done |
 | Deterministic assessment with per-item feedback and attempts | Done |
 | **Forge AI coach**: staged hints, explains mistakes, AI-labelled, never grades | Done (external AI API or built-in fallback) |
 | **Skills Passport** + public verification page (`/verify/<code>`) | Done |
@@ -31,13 +31,15 @@ An AI-assisted, evidence-based digital skills platform for African high school s
 
 ```
 digiforge-africa/
-â”œâ”€â”€ backend/            Express + TypeScript API
-â”‚   â””â”€â”€ src/ config Â· models Â· middleware Â· routes Â· services Â· seed Â· tests
-â”œâ”€â”€ frontend/           Next.js 14 app (App Router)
-â”‚   â””â”€â”€ src/ app (pages) Â· components Â· store (Redux Toolkit + RTK Query) Â· lib
-â”œâ”€â”€ docs/               ARCHITECTURE.md Â· DEMO_SCRIPT.md
-â”œâ”€â”€ docker-compose.yml  Local MongoDB
-â””â”€â”€ package.json        Convenience scripts
+├── frontend/           Next.js 14, TypeScript, Tailwind CSS, Redux Toolkit
+│   └── src/ app (pages) · components · store · lib
+├── backend/            Node.js & Express.js TypeScript APIs
+│   └── src/ middleware · routes · services · tests
+├── database/           MongoDB (Mongoose) models, connection config & seed scripts
+│   └── config · models · seed
+├── docs/               Project concept, ARCHITECTURE.md · DEMO_SCRIPT.md
+├── docker-compose.yml  Local MongoDB
+└── README.md           Overview, stack, setup & AI usage
 ```
 
 ## 4. Run it locally
@@ -132,18 +134,18 @@ git checkout main
 
 | Method | Endpoint | Auth | Purpose |
 |---|---|---|---|
-| POST | `/api/auth/register` Â· `/api/auth/login` | - | Create account / sign in |
+| POST | `/api/auth/register` · `/api/auth/login` | - | Create account / sign in |
 | GET | `/api/auth/me` | any | Current user |
 | GET | `/api/academies` | - | List academies with counts |
 | GET | `/api/academies/:slug` | any | Lessons + missions with my status |
-| GET / POST | `/api/lessons/:id` Â· `/api/lessons/:id/complete` | any | Lesson content / mark complete |
-| GET | `/api/missions` Â· `/api/missions/:id` | any | Mission list / details (no answers) |
+| GET / POST | `/api/lessons/:id` · `/api/lessons/:id/complete` | any | Lesson content / mark complete |
+| GET | `/api/missions` · `/api/missions/:id` | any | Mission list / details (no answers) |
 | POST | `/api/missions/:id/submit` | any | Submit and get assessment |
 | GET | `/api/progress/me` | any | Stats, per-academy progress, gaps, next step |
 | GET | `/api/passport/me` | any | My Skills Passport |
 | GET | `/api/passport/verify/:code` | - | Public verification of a skill record |
 | POST | `/api/ai/coach` | any | Forge coach (rate limited) |
-| GET | `/api/teacher/students` Â· `/api/teacher/missions` | teacher/admin | Class insights |
+| GET | `/api/teacher/students` · `/api/teacher/missions` | teacher/admin | Class insights |
 
 ## 8. How AI is used, and its limits
 
