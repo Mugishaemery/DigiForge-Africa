@@ -1,8 +1,8 @@
-# DigiForge Africa: Learn. Build. Prove.
+﻿# DigiForge Africa: Learn. Build. Prove.
 
 An AI-assisted, evidence-based digital skills platform for African high school students. Instead of recording that a student *finished a lesson*, DigiForge records what the student can *actually do*: the **Proof-of-Skill Learning System**.
 
-**Category:** EdTech / AI / Digital Skills · **Stack:** Next.js, TypeScript, Tailwind CSS, Redux Toolkit, Node.js, Express.js, MongoDB (Mongoose)
+**Category:** EdTech / AI / Digital Skills Â· **Stack:** Next.js, TypeScript, Tailwind CSS, Redux Toolkit, Node.js, Express.js, MongoDB (Mongoose)
 
 ## 1. Overview
 
@@ -31,13 +31,13 @@ An AI-assisted, evidence-based digital skills platform for African high school s
 
 ```
 digiforge-africa/
-├── backend/            Express + TypeScript API
-│   └── src/ config · models · middleware · routes · services · seed · tests
-├── frontend/           Next.js 14 app (App Router)
-│   └── src/ app (pages) · components · store (Redux Toolkit + RTK Query) · lib
-├── docs/               ARCHITECTURE.md · DEMO_SCRIPT.md
-├── docker-compose.yml  Local MongoDB
-└── package.json        Convenience scripts
+â”œâ”€â”€ backend/            Express + TypeScript API
+â”‚   â””â”€â”€ src/ config Â· models Â· middleware Â· routes Â· services Â· seed Â· tests
+â”œâ”€â”€ frontend/           Next.js 14 app (App Router)
+â”‚   â””â”€â”€ src/ app (pages) Â· components Â· store (Redux Toolkit + RTK Query) Â· lib
+â”œâ”€â”€ docs/               ARCHITECTURE.md Â· DEMO_SCRIPT.md
+â”œâ”€â”€ docker-compose.yml  Local MongoDB
+â””â”€â”€ package.json        Convenience scripts
 ```
 
 ## 4. Run it locally
@@ -132,18 +132,18 @@ git checkout main
 
 | Method | Endpoint | Auth | Purpose |
 |---|---|---|---|
-| POST | `/api/auth/register` · `/api/auth/login` | - | Create account / sign in |
+| POST | `/api/auth/register` Â· `/api/auth/login` | - | Create account / sign in |
 | GET | `/api/auth/me` | any | Current user |
 | GET | `/api/academies` | - | List academies with counts |
 | GET | `/api/academies/:slug` | any | Lessons + missions with my status |
-| GET / POST | `/api/lessons/:id` · `/api/lessons/:id/complete` | any | Lesson content / mark complete |
-| GET | `/api/missions` · `/api/missions/:id` | any | Mission list / details (no answers) |
+| GET / POST | `/api/lessons/:id` Â· `/api/lessons/:id/complete` | any | Lesson content / mark complete |
+| GET | `/api/missions` Â· `/api/missions/:id` | any | Mission list / details (no answers) |
 | POST | `/api/missions/:id/submit` | any | Submit and get assessment |
 | GET | `/api/progress/me` | any | Stats, per-academy progress, gaps, next step |
 | GET | `/api/passport/me` | any | My Skills Passport |
 | GET | `/api/passport/verify/:code` | - | Public verification of a skill record |
 | POST | `/api/ai/coach` | any | Forge coach (rate limited) |
-| GET | `/api/teacher/students` · `/api/teacher/missions` | teacher/admin | Class insights |
+| GET | `/api/teacher/students` Â· `/api/teacher/missions` | teacher/admin | Class insights |
 
 ## 8. How AI is used, and its limits
 
@@ -165,3 +165,4 @@ git checkout main
 Teacher-authored missions, class and school accounts, more African languages, shareable verified credentials (PDF/badge), personalised learning paths from skill gaps, full offline sync of submissions, leaderboards, partnerships with industry for real-world challenges.
 
 See `docs/ARCHITECTURE.md` and `docs/DEMO_SCRIPT.md`.
+
