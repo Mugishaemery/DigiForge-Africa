@@ -2,11 +2,7 @@
 
 ![DigiForge Africa Hero Banner](docs/assets/hero-banner.svg)
 
-![Next.js 14](https://shields.io)
-![TypeScript](https://shields.io)
-![Express & Node](https://shields.io)
-![MongoDB](https://shields.io)
-![Bilingual EN/RW](https://shields.io)
+![DigiForge Stack & Features](docs/assets/badges.svg)
 
 **An AI-assisted, evidence-based digital skills platform connecting Learning → Practical Experience → Employability for African youth.**
 
