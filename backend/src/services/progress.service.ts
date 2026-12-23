@@ -1,4 +1,4 @@
-﻿import { Academy } from '../models/Academy';
+import { Academy } from '../models/Academy';
 import { Lesson } from '../models/Lesson';
 import { Mission } from '../models/Mission';
 import { Progress } from '../models/Progress';
@@ -12,7 +12,6 @@ export interface MissionStats {
   attempts: number;
 }
 
-/** Best score, pass state and attempt count per mission for one student. */
 export async function missionStatsForStudent(studentId: string, missionIds?: string[]) {
   const match: Record<string, unknown> = { student: oid(studentId) };
   if (missionIds) match.mission = { $in: missionIds.map(oid) };
@@ -27,7 +26,6 @@ export async function missionStatsForStudent(studentId: string, missionIds?: str
 
 export const emptyStats: MissionStats = { best: 0, passed: false, attempts: 0 };
 
-/** Calendar day in Rwanda time (UTC+2). */
 const kigaliDay = (d: Date) => new Date(d.getTime() + 2 * 3600 * 1000).toISOString().slice(0, 10);
 
 function dayMinus(day: string, n: number) {
@@ -47,22 +45,51 @@ export function computeStreak(days: Set<string>, now = new Date()): number {
   return streak;
 }
 
+const PATHWAYS = [
+  {
+    id: 'foundations',
+    title: 'Digital Foundations Track',
+    goal: 'Master essential office tools, online safety, and professional communication.',
+    academySlugs: ['productivity', 'cyber', 'comms'],
+  },
+  {
+    id: 'builder',
+    title: 'Software & Web Builder Track',
+    goal: 'Build algorithms, validate web forms, and ship code safely with Git.',
+    academySlugs: ['code', 'web', 'cloud'],
+  },
+  {
+    id: 'innovator',
+    title: 'Data, AI & Digital Venture Track',
+    goal: 'Analyse datasets, evaluate AI responsibly, design accessible interfaces, and model startups.',
+    academySlugs: ['data', 'ai', 'design', 'business'],
+  },
+];
+
 export async function getStudentProgress(studentId: string) {
   const sid = oid(studentId);
   const [academies, lessons, missions, submissions, progress, skillCount] = await Promise.all([
     Academy.find().sort({ order: 1 }).lean(),
-    Lesson.find().select('academy').lean(),
-    Mission.find().select('academy title order').sort({ order: 1 }).lean(),
-    Submission.find({ student: sid }).select('mission score passed createdAt').sort({ createdAt: -1 }).lean(),
+    Lesson.find().select('academy title').lean(),
+    Mission.find().select('academy lesson title skill order').sort({ order: 1 }).lean(),
+    Submission.find({ student: sid }).select('mission score passed feedback createdAt').sort({ createdAt: -1 }).lean(),
     Progress.find({ student: sid }).select('lesson completedAt').lean(),
     SkillRecord.countDocuments({ student: sid }),
   ]);
 
   const best = new Map<string, { score: number; passed: boolean }>();
+  const latestMissed = new Map<string, string[]>();
   for (const s of submissions) {
     const key = String(s.mission);
     const prev = best.get(key);
     best.set(key, { score: Math.max(prev?.score ?? 0, s.score), passed: (prev?.passed ?? false) || s.passed });
+    if (!latestMissed.has(key) && Array.isArray(s.feedback)) {
+      const missed = s.feedback
+        .filter((f: { correct?: boolean | null }) => !f.correct)
+        .map((f: { label?: string | null }) => f.label ?? '')
+        .filter(Boolean);
+      latestMissed.set(key, missed);
+    }
   }
 
   const doneLessons = new Set(progress.map((p) => String(p.lesson)));
@@ -76,7 +103,8 @@ export async function getStudentProgress(studentId: string) {
   const done = doneLessons.size + passedMissions.size;
 
   const academyById = new Map(academies.map((a) => [String(a._id), a]));
-  const missionTitle = new Map(missions.map((m) => [String(m._id), m.title]));
+  const missionById = new Map(missions.map((m) => [String(m._id), m]));
+  const lessonById = new Map(lessons.map((l) => [String(l._id), l]));
 
   const lessonTotals = new Map<string, number>();
   const lessonDones = new Map<string, number>();
@@ -106,6 +134,7 @@ export async function getStudentProgress(studentId: string) {
       title: a.title,
       icon: a.icon,
       tagline: a.tagline,
+      level: a.level,
       lessonsTotal,
       lessonsDone,
       missionsTotal,
@@ -114,21 +143,50 @@ export async function getStudentProgress(studentId: string) {
     };
   });
 
-  // Skill gaps: attempted but not yet passed, closest to passing first.
+  const academyBySlug = new Map(academyRows.map((a) => [a.slug, a]));
+  const pathways = PATHWAYS.map((p) => {
+    const items = p.academySlugs.map((slug) => academyBySlug.get(slug)).filter(Boolean);
+    const totalItems = items.reduce((acc, a) => acc + a!.lessonsTotal + a!.missionsTotal, 0);
+    const doneItems = items.reduce((acc, a) => acc + a!.lessonsDone + a!.missionsPassed, 0);
+    const nextAcademy = items.find((a) => a!.percent < 100) ?? items[0];
+    return {
+      id: p.id,
+      title: p.title,
+      goal: p.goal,
+      percent: totalItems ? Math.round((doneItems / totalItems) * 100) : 0,
+      academies: items.map((a) => ({ slug: a!.slug, title: a!.title, percent: a!.percent })),
+      nextSlug: nextAcademy?.slug ?? 'code',
+    };
+  });
+
+  // Granular skills gaps with specific missed rubric concepts and remedial lesson links
   const gaps = [...best.entries()]
     .filter(([, v]) => !v.passed)
     .sort((a, b) => b[1].score - a[1].score)
-    .map(([id, v]) => ({ missionId: id, title: missionTitle.get(id) ?? 'Mission', bestScore: v.score }));
+    .map(([id, v]) => {
+      const m = missionById.get(id);
+      const remedialLesson = m?.lesson ? lessonById.get(String(m.lesson)) : null;
+      return {
+        missionId: id,
+        title: m?.title ?? 'Mission',
+        skill: m?.skill ?? 'Digital Skill',
+        bestScore: v.score,
+        weakConcepts: (latestMissed.get(id) ?? []).slice(0, 2),
+        lessonId: remedialLesson ? String(remedialLesson._id) : null,
+        lessonTitle: remedialLesson?.title ?? null,
+      };
+    });
 
   let recommended: { missionId: string; title: string; academySlug: string; reason: string } | null = null;
   if (gaps.length) {
     const g = gaps[0];
-    const m = missions.find((x) => String(x._id) === g.missionId);
+    const m = missionById.get(g.missionId);
+    const focus = g.weakConcepts[0] ? ` Focus on: ${g.weakConcepts[0]}.` : '';
     recommended = {
       missionId: g.missionId,
       title: g.title,
       academySlug: academyById.get(String(m?.academy))?.slug ?? '',
-      reason: `You scored ${g.bestScore}% so far. Review the feedback and try again.`,
+      reason: `You scored ${g.bestScore}% so far.${focus} Review the feedback and try again.`,
     };
   } else {
     const next = [...missions]
@@ -157,15 +215,15 @@ export async function getStudentProgress(studentId: string) {
       lessonsCompleted: doneLessons.size,
     },
     academies: academyRows,
+    pathways,
     recommended,
     gaps,
     recent: submissions.slice(0, 5).map((s) => ({
       missionId: String(s.mission),
-      title: missionTitle.get(String(s.mission)) ?? 'Mission',
+      title: missionById.get(String(s.mission))?.title ?? 'Mission',
       score: s.score,
       passed: s.passed,
       at: s.createdAt,
     })),
   };
 }
-

@@ -8,6 +8,7 @@ import CoachPanel from '@/components/CoachPanel';
 import type { MissionProps } from '@/components/missions/types';
 import { ErrorBox, FeedbackList, PageShell, taskLabel } from '@/components/ui';
 import { useT } from '@/lib/i18n';
+import { enqueueSubmission } from '@/lib/offlineQueue';
 import type { SubmitResult, TaskType } from '@/lib/types';
 import { errorMessage, useMissionQuery, useSubmitMissionMutation } from '@/store/api';
 import { useAppSelector } from '@/store/hooks';
@@ -31,10 +32,17 @@ function MissionView() {
   const [submit, { isLoading: submitting }] = useSubmitMissionMutation();
   const [result, setResult] = useState<SubmitResult | null>(null);
   const [submitError, setSubmitError] = useState('');
+  const [queuedNotice, setQueuedNotice] = useState('');
   const [round, setRound] = useState(0);
 
   async function onSubmit(answer: unknown) {
     setSubmitError('');
+    setQueuedNotice('');
+    if (typeof navigator !== 'undefined' && !navigator.onLine && m) {
+      enqueueSubmission({ missionId: id, missionTitle: m.title, answer });
+      setQueuedNotice('Saved offline. Your answers will sync and grade automatically as soon as your connection returns.');
+      return;
+    }
     try {
       const r = await submit({ id, answer }).unwrap();
       setResult(r);
@@ -47,7 +55,12 @@ function MissionView() {
       }
       requestAnimationFrame(() => document.getElementById('result')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
     } catch (e) {
-      setSubmitError(errorMessage(e));
+      if (typeof navigator !== 'undefined' && !navigator.onLine && m) {
+        enqueueSubmission({ missionId: id, missionTitle: m.title, answer });
+        setQueuedNotice('Saved offline. Your answers will sync and grade automatically as soon as your connection returns.');
+      } else {
+        setSubmitError(errorMessage(e));
+      }
     }
   }
 
@@ -84,6 +97,7 @@ function MissionView() {
                 submitLabel={isTeacher ? 'Teacher preview only' : submitting ? t('common.loading') : t('common.submit')}
                 onSubmit={onSubmit}
               />
+              {queuedNotice && <div role="status" className="card mt-3 bg-sun-light text-sm font-bold text-ink">{queuedNotice}</div>}
               {submitError && <div className="mt-3"><ErrorBox message={submitError} /></div>}
             </section>
 
