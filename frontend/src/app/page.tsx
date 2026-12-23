@@ -87,7 +87,7 @@ export default function Landing() {
           </div>
 
           <div className="self-center">
-            <div className="rotate-2 rounded-lg border-4 border-sun bg-ink p-6 shadow-[6px_6px_0_0_#F5C400]">
+            <div className="rotate-2 rounded-lg border-4 border-forge-gold bg-brand-navy p-6 shadow-stamp">
               <p className="text-sm font-bold text-sun">Skills Passport · verified</p>
               <p className="mt-2 text-2xl font-extrabold">Phishing Detection</p>
               <p className="mt-1 text-white/70">Spotted 5 of 5 red flags and chose the safe response.</p>
@@ -147,7 +147,26 @@ export default function Landing() {
         </div>
       </section>
 
-      <footer className="border-t-2 border-ink bg-white py-6 text-center text-sm text-ink-soft">DigiForge Africa · Learn. Build. Prove.</footer>
+      <footer className="bg-brand-navy py-12 text-white">
+        <div className="mx-auto flex max-w-6xl flex-col justify-between gap-8 px-4 md:flex-row md:items-start">
+          <div>
+            <p className="text-lg font-extrabold text-white">DigiForge Africa</p>
+            <p className="mt-1 max-w-sm text-sm text-white/75">
+              Practical digital skills, interactive missions, and verifiable credentials for African high school students.
+            </p>
+          </div>
+          <nav aria-label="Footer navigation" className="flex flex-wrap gap-6 text-sm font-semibold">
+            <Link href="/register" className="text-white/85 hover:text-forge-gold">Start learning</Link>
+            <Link href="/login" className="text-white/85 hover:text-forge-gold">Sign in</Link>
+            <Link href="/dashboard" className="text-white/85 hover:text-forge-gold">Dashboard</Link>
+            <Link href="/passport" className="text-white/85 hover:text-forge-gold">Skills Passport</Link>
+          </nav>
+        </div>
+        <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 text-xs text-white/60">
+          <p>DigiForge Africa · Learn. Build. Prove.</p>
+          <p>English & Kinyarwanda · Low-bandwidth ready</p>
+        </div>
+      </footer>
     </main>
   );
 }

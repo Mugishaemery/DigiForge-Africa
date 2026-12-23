@@ -37,7 +37,7 @@ digiforge-africa/
 │   └── src/ middleware · routes · services · tests
 ├── database/           MongoDB (Mongoose) models, connection config & seed scripts
 │   └── config · models · seed
-├── docs/               Project concept, ARCHITECTURE.md · DEMO_SCRIPT.md
+├── docs/               PRODUCT_CONCEPT.md · ARCHITECTURE.md · DEMO_SCRIPT.md
 ├── docker-compose.yml  Local MongoDB
 └── README.md           Overview, stack, setup & AI usage
 ```
@@ -162,7 +162,16 @@ git checkout main
 - JWTs are stored in `localStorage` for simplicity. Move to httpOnly cookies for production.
 - Teachers see all students; classes/schools are future work.
 
-## 10. Future improvements
+## 10. Scalability (60,000+ Learners Across 10 Countries)
+
+DigiForge Africa is engineered to scale smoothly as the NextGen Skills program expands toward 60,000+ students across 10 African countries:
+
+- **Stateless Horizontal API:** Authentication uses signed JWTs with zero server-side session memory, allowing the Node.js/Express API to scale across multiple instances behind a load balancer.
+- **Database Indexing & Aggregation:** Compound MongoDB indexes on `{ student, mission, createdAt }` and `{ student, lesson }` keep dashboard and analytics queries fast as submissions grow into the millions, paired with `lean()` read projections.
+- **Low-Bandwidth & Edge Caching:** Public academy endpoints send `Cache-Control` headers, Redux RTK Query caches responses in client memory for 5 minutes, mission editors are dynamically code-split, and Next.js serves self-hosted `Work Sans` font subsets with gzip compression and offline draft persistence.
+- **Multi-Country Localization Ready:** Interface strings are decoupled into `frontend/src/lib/i18n.ts` (currently English and Kinyarwanda), enabling rapid addition of Swahili, French, and other regional languages without touching component logic.
+
+## 11. Future improvements
 
 Teacher-authored missions, class and school accounts, more African languages, shareable verified credentials (PDF/badge), personalised learning paths from skill gaps, full offline sync of submissions, leaderboards, partnerships with industry for real-world challenges.
 

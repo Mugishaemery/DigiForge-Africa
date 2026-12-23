@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from 'next';
+﻿import type { Metadata, Viewport } from 'next';
 import Navbar from '@/components/Navbar';
 import OfflineBanner from '@/components/OfflineBanner';
 import Providers from '@/components/Providers';
@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#0E1B3D',
+  themeColor: 'navy',
   width: 'device-width',
   initialScale: 1,
 };
@@ -20,7 +20,12 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body>
+      <head>
+        <link rel="preconnect" href="https://googleapis.com" />
+        <link rel="preconnect" href="https://gstatic.com" crossOrigin="anonymous" />
+        <link href="https://googleapis.com" rel="stylesheet" />
+      </head>
+      <body className="font-sans">
         <Providers>
           <OfflineBanner />
           <Navbar />
