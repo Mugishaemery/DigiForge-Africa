@@ -37,7 +37,7 @@ export default function Landing() {
             <p className="mt-6 max-w-xl text-lg text-white/80">{t('hero.sub')}</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {user ? (
-                <Link href="/dashboard" className="btn-primary">{t('nav.dashboard')}</Link>
+                <Link href={user.role === 'teacher' || user.role === 'admin' ? '/teacher' : '/dashboard'} className="btn-primary">{user.role === 'teacher' || user.role === 'admin' ? t('nav.teacher') : t('nav.dashboard')}</Link>
               ) : (
                 <>
                   <Link href="/register" className="btn-primary">{t('cta.start')}</Link>
