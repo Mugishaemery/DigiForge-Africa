@@ -49,16 +49,16 @@ export default function Landing() {
           </div>
 
           <div className="self-center">
-            <div className="rotate-2 rounded-lg border-4 border-forge-gold bg-brand-navy p-6 shadow-stamp">
+            <Link href="/verify/DF-FORGE26" className="block rotate-2 rounded-lg border-4 border-forge-gold bg-brand-navy p-6 shadow-stamp transition hover:rotate-0">
               <p className="text-sm font-bold text-sun">Skills Passport · verified</p>
               <p className="mt-2 text-2xl font-extrabold">Phishing Detection</p>
               <p className="mt-1 text-white/70">Spotted 5 of 5 red flags and chose the safe response.</p>
               <div className="mt-4 flex items-end justify-between">
-                <p className="font-mono text-sm text-white/60">DF-7A3C9E1B20</p>
+                <p className="font-mono text-sm text-white/60">DF-FORGE26</p>
                 <p className="text-4xl font-black text-sun">100%</p>
               </div>
-            </div>
-            <p className="mt-4 text-center text-xs text-white/50">Sample record</p>
+            </Link>
+            <p className="mt-4 text-center text-xs text-white/50">Sample record · click to preview verification</p>
           </div>
         </div>
       </section>
@@ -78,7 +78,7 @@ export default function Landing() {
         </ol>
       </section>
 
-      <section className="border-y-2 border-ink bg-white">
+      <section className="border-y border-brand-navy/15 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14">
           <h2 className="text-3xl font-extrabold">Ten academies across four progression levels</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

@@ -26,7 +26,7 @@ export default function Navbar() {
   const isTeacher = user?.role === 'teacher' || user?.role === 'admin';
 
   return (
-    <header className="sticky top-0 z-30 border-b-2 border-ink bg-white">
+    <header className="sticky top-0 z-30 border-b border-brand-navy/15 bg-white/95 backdrop-blur">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3" aria-label="Main">
         <Link href="/" onClick={() => setMenuOpen(false)} className="flex items-center gap-2 text-lg font-extrabold">
           <span aria-hidden className="grid h-8 w-8 place-items-center rounded-md bg-ink text-sun">D</span>
@@ -51,14 +51,15 @@ export default function Navbar() {
           )}
         </div>
 
-        <div className="flex items-center gap-2">
-          <div className="flex overflow-hidden rounded-md border-2 border-ink text-xs font-bold" role="group" aria-label={t('common.language')}>
+        <div className="flex items-center gap-2.5">
+          <div className="inline-flex h-9 overflow-hidden rounded-md border border-brand-navy/25 bg-white text-xs font-extrabold" role="group" aria-label={t('common.language')}>
             {(['en', 'rw'] as const).map((l) => (
               <button
                 key={l}
+                type="button"
                 onClick={() => dispatch(setLang(l))}
                 aria-pressed={lang === l}
-                className={`px-2.5 py-1.5 ${lang === l ? 'bg-ink text-white' : 'bg-white hover:bg-blueprint-light'}`}
+                className={`flex items-center justify-center px-3 transition ${lang === l ? 'bg-ink text-white' : 'text-ink hover:bg-blueprint-light'}`}
               >
                 {l === 'en' ? 'EN' : 'RW'}
               </button>
@@ -66,13 +67,18 @@ export default function Navbar() {
           </div>
           {hydrated && user ? (
             <>
-              <span className="hidden text-sm font-semibold text-ink-soft sm:inline">{user.name.split(' ')[0]}</span>
-              <button onClick={onLogout} className="btn-ghost hidden !py-1.5 md:inline-flex">{t('nav.logout')}</button>
+              <div className="hidden h-9 items-center gap-2 rounded-md border border-ink/20 bg-paper px-2.5 sm:inline-flex">
+                <span aria-hidden className="grid h-5 w-5 place-items-center rounded-full bg-blueprint text-[11px] font-extrabold text-white">
+                  {user.name.charAt(0).toUpperCase()}
+                </span>
+                <span className="text-xs font-bold text-ink">{user.name.split(' ')[0]}</span>
+              </div>
+              <button onClick={onLogout} className="btn-ghost hidden h-9 !py-0 text-xs font-bold md:inline-flex">{t('nav.logout')}</button>
             </>
           ) : hydrated ? (
             <>
-              <Link href="/login" className="btn-ghost hidden !py-1.5 md:inline-flex">{t('nav.login')}</Link>
-              <Link href="/register" className="btn-primary !py-1.5 text-xs sm:text-sm">{t('nav.register')}</Link>
+              <Link href="/login" className="btn-ghost hidden h-9 !py-0 text-xs font-bold md:inline-flex">{t('nav.login')}</Link>
+              <Link href="/register" className="btn-primary h-9 !py-0 text-xs font-bold">{t('nav.register')}</Link>
             </>
           ) : null}
           <button
