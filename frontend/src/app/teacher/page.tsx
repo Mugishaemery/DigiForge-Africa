@@ -14,6 +14,8 @@ interface StudentDetail {
 
 function TeacherView() {
   const token = useAppSelector((s) => s.auth.token);
+  const t = useT();
+  const loc = useLocalize();
   const students = useTeacherStudentsQuery();
   const missions = useTeacherMissionsQuery();
   const [selected, setSelected] = useState<StudentDetail | null>(null);
@@ -41,11 +43,11 @@ function TeacherView() {
   }
   return (
     <PageShell>
-      <h1 className="text-3xl font-extrabold">Teacher dashboard</h1>
-      <p className="mt-1 text-ink-soft">Inspect mission bottlenecks, preview tasks, and support struggling students.</p>
+      <h1 className="text-3xl font-extrabold">{t('teacher.title')}</h1>
+      <p className="mt-1 text-ink-soft">{t('teacher.sub')}</p>
 
       <section className="mt-8">
-        <h2 className="text-xl font-extrabold">Mission performance</h2>
+        <h2 className="text-xl font-extrabold">{t('teacher.missionPerf')}</h2>
         {missions.error && <div className="mt-3"><ErrorBox message={errorMessage(missions.error)} /></div>}
         {missions.data && (
           <div className="mt-3 grid gap-4 md:grid-cols-2">
@@ -53,7 +55,7 @@ function TeacherView() {
               <article key={m.id} className="card-stamp">
                 <div className="flex items-start justify-between gap-2">
                   <div>
-                    <h3 className="text-lg font-extrabold">{m.title}</h3>
+                    <h3 className="text-lg font-extrabold">{loc(m.title)}</h3>
                     <p className="text-sm text-ink-soft">{m.skill}</p>
                   </div>
                   <Link href={`/missions/${m.id}`} className="btn-ghost shrink-0 !px-2.5 !py-1 text-xs">Preview</Link>
@@ -63,7 +65,7 @@ function TeacherView() {
                 ) : (
                   <>
                     <dl className="mt-3 grid grid-cols-3 gap-2 text-sm">
-                      <div><dt className="text-ink-soft">Students</dt><dd className="text-xl font-black">{m.students}</dd></div>
+                      <div><dt className="text-ink-soft">{t('teacher.students')}</dt><dd className="text-xl font-black">{m.students}</dd></div>
                       <div><dt className="text-ink-soft">Avg score</dt><dd className="text-xl font-black">{m.avgScore}%</dd></div>
                       <div><dt className="text-ink-soft">Pass rate</dt><dd className="text-xl font-black">{m.passRate}%</dd></div>
                     </dl>
@@ -85,7 +87,7 @@ function TeacherView() {
 
       <section className="mt-10">
         <h2 className="text-xl font-extrabold">Students</h2>
-        <p className="text-sm text-ink-soft">Select any student to inspect missed items and copy personalized feedback.</p>
+        <p className="text-sm text-ink-soft">{t('teacher.studentsSub')}</p>
         {students.error && <div className="mt-3"><ErrorBox message={errorMessage(students.error)} /></div>}
         {students.data && (
           <div className="mt-3 overflow-x-auto">
@@ -110,7 +112,7 @@ function TeacherView() {
                     <td className="w-40 border border-ink/40 p-2"><ProgressBar value={s.completion} label={`${s.name} completion`} /></td>
                     <td className="border border-ink/40 p-2">
                       <button type="button" onClick={() => inspectStudent(s.id)} className="btn-ghost !px-2.5 !py-1 text-xs">
-                        {selected?.student.id === s.id ? 'Close' : 'Inspect'}
+                        {selected?.student.id === s.id ? t('teacher.close') : t('teacher.inspect')}
                       </button>
                     </td>
                   </tr>
@@ -147,7 +149,7 @@ function TeacherView() {
                       )}
                       {!a.passed && (
                         <button type="button" onClick={() => sendGuidance(selected.student.id, selected.student.name, a.missionId, a.missionTitle, a.missed)} className="btn-primary mt-2 !px-2.5 !py-1 text-xs">
-                          {copiedId === a.missionTitle ? 'Sent to dashboard' : 'Send coaching note'}
+                          {copiedId === a.missionTitle ? t('teacher.sentNote') : t('teacher.sendNote')}
                         </button>
                       )}
                     </li>

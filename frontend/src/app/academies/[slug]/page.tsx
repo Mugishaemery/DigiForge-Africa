@@ -3,11 +3,12 @@ import Link from 'next/link';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import AuthGuard from '@/components/AuthGuard';
 import { ErrorBox, PageShell, taskLabel } from '@/components/ui';
-import { useT } from '@/lib/i18n';
+import { useLocalize, useT } from '@/lib/i18n';
 import { errorMessage, useAcademiesQuery, useAcademyQuery } from '@/store/api';
 
 function AcademyView() {
   const t = useT();
+  const loc = useLocalize();
   const { slug } = useParams<{ slug: string }>();
   const router = useRouter();
   const { data, isLoading, error } = useAcademyQuery(slug);
@@ -21,7 +22,7 @@ function AcademyView() {
       {all && (
         <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Academies">
           {levels.map((lvl) => (
-            <button key={lvl} type="button" onClick={() => { const first = all.academies.find((x) => lvl === 'All' || x.level === lvl) || all.academies[0]; router.push('/academies/' + first.slug + (lvl === 'All' ? '' : '?level=' + lvl)); }} className={`rounded-md border border-ink px-2.5 py-1 text-xs font-bold ${selectedLevel === lvl ? 'bg-blueprint text-white' : 'bg-white text-ink hover:bg-blueprint-light'}`}>
+            <button key={loc(lvl)} type="button" onClick={() => { const first = all.academies.find((x) => lvl === 'All' || x.level === lvl) || all.academies[0]; router.push('/academies/' + first.slug + (lvl === 'All' ? '' : '?level=' + lvl)); }} className={`rounded-md border border-ink px-2.5 py-1 text-xs font-bold ${selectedLevel === lvl ? 'bg-blueprint text-white' : 'bg-white text-ink hover:bg-blueprint-light'}`}>
               {lvl}
             </button>
           ))}
@@ -38,14 +39,14 @@ function AcademyView() {
       {data && (
         <>
           <header>
-            <p className="text-xs font-bold text-blueprint">{data.academy.level}</p>
-            <h1 className="mt-1 text-3xl font-extrabold">{data.academy.title}</h1>
+            <p className="text-xs font-bold text-blueprint">{loc(data.academy.level)}</p>
+            <h1 className="mt-1 text-3xl font-extrabold">{loc(data.academy.title)}</h1>
             <p className="mt-1 max-w-2xl text-ink-soft">{data.academy.description}</p>
           </header>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
             <section>
-              <h2 className="text-xl font-extrabold">Lessons</h2>
+              <h2 className="text-xl font-extrabold">{t('acad.lessons')}</h2>
               <ul className="mt-3 space-y-3">
                 {data.lessons.map((l) => (
                   <li key={l.id}>
@@ -65,7 +66,7 @@ function AcademyView() {
             </section>
 
             <section>
-              <h2 className="text-xl font-extrabold">Missions</h2>
+              <h2 className="text-xl font-extrabold">{t('acad.missions')}</h2>
               <ul className="mt-3 space-y-3">
                 {data.missions.map((m) => (
                   <li key={m.id}>
@@ -74,9 +75,9 @@ function AcademyView() {
                         <div>
                           <p className="flex flex-wrap gap-3">
                             <span className="badge">{taskLabel[m.taskType]}</span>
-                            <span className="badge">{m.difficulty}</span>
+                            <span className="badge">{loc(m.difficulty)}</span>
                           </p>
-                          <h3 className="mt-1 text-lg font-extrabold">{m.title}</h3>
+                          <h3 className="mt-1 text-lg font-extrabold">{loc(m.title)}</h3>
                           <p className="text-sm text-ink-soft">{m.brief}</p>
                           <p className="mt-2 text-xs font-bold text-blueprint">Skill: {m.skill}</p>
                         </div>

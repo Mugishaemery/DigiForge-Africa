@@ -4,9 +4,12 @@ import { useParams } from 'next/navigation';
 import QRCode from 'qrcode';
 import { useEffect, useState } from 'react';
 import { PageShell } from '@/components/ui';
+import { useLocalize, useT } from '@/lib/i18n';
 import { useVerifyQuery } from '@/store/api';
 
 export default function VerifyPage() {
+  const t = useT();
+  const loc = useLocalize();
   const { code } = useParams<{ code: string }>();
   const [copied, setCopied] = useState(false);
   const [qrDataUrl, setQrDataUrl] = useState('');
@@ -86,13 +89,13 @@ export default function VerifyPage() {
     ctx.fillText(data.skill, 700, 490);
     ctx.fillStyle = '#334155';
     ctx.font = 'bold 22px sans-serif';
-    ctx.fillText(`Academy: ${data.academy}  ·  Assessment Score: ${data.score}%`, 700, 540);
+    ctx.fillText(`Academy: ${loc(data.academy)}  ·  Assessment Score: ${data.score}%`, 700, 540);
 
     ctx.fillStyle = '#F8FAFC';
     ctx.fillRect(190, 575, 1020, 105);
     ctx.fillStyle = '#1E293B';
     ctx.font = '21px sans-serif';
-    ctx.fillText(`Mission: ${data.mission}`, 700, 616);
+    ctx.fillText(`Mission: ${loc(data.mission)}`, 700, 616);
     ctx.fillStyle = '#475569';
     ctx.font = '19px sans-serif';
     ctx.fillText(data.evidence.slice(0, 95), 700, 652);
@@ -101,7 +104,7 @@ export default function VerifyPage() {
     ctx.textAlign = 'left';
     ctx.fillStyle = '#0D1B2A';
     ctx.font = 'bold 20px sans-serif';
-    ctx.fillText(`Date Issued: ${issued}`, 140, 805);
+    ctx.fillText(`{t('verify.date')}: ${issued}`, 140, 805);
 
     ctx.beginPath();
     ctx.arc(620, 805, 52, 0, Math.PI * 2);
@@ -145,10 +148,10 @@ export default function VerifyPage() {
       <div className="mx-auto max-w-2xl">
         <div className="print-hidden flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h1 className="text-3xl font-extrabold">Credential Verification</h1>
-            <p className="mt-1 text-sm text-ink-soft">Official DigiForge Africa Proof-of-Skill Registry</p>
+            <h1 className="text-3xl font-extrabold">{t('verify.title')}</h1>
+            <p className="mt-1 text-sm text-ink-soft">{t('verify.sub')}</p>
           </div>
-          <Link href="/" className="text-sm font-bold text-blueprint underline">← Back to home</Link>
+          <Link href="/" className="text-sm font-bold text-blueprint underline">← {t('verify.back')}</Link>
         </div>
 
         {!isSample && isLoading && <div className="card mt-6 text-sm text-ink-soft">Verifying credential record...</div>}
@@ -178,7 +181,7 @@ export default function VerifyPage() {
                   <p className="mt-1 text-sm font-bold text-ink-soft">{data.academy}</p>
 
                   <div className="mx-auto mt-6 max-w-lg rounded-md border border-ink/15 bg-paper p-4 text-left">
-                    <p className="text-xs font-bold text-ink-soft">Assessment Mission: <span className="text-ink">{data.mission}</span></p>
+                    <p className="text-xs font-bold text-ink-soft">{t('verify.mission')}: <span className="text-ink">{data.mission}</span></p>
                     <p className="mt-1 text-sm text-ink">{data.evidence}</p>
                   </div>
 
@@ -211,9 +214,9 @@ export default function VerifyPage() {
             <div className="print-hidden mt-5 flex flex-wrap items-center justify-between gap-3">
               <p className="text-xs text-ink-faint">Tamper-evident record · Publicly verifiable</p>
               <div className="flex flex-wrap gap-2">
-                <button type="button" onClick={copyUrl} className="btn-ghost !px-3 !py-1.5 text-xs">{copied ? 'Link copied' : 'Copy link'}</button>
-                <button type="button" onClick={() => window.print()} className="btn-ghost !px-3 !py-1.5 text-xs">Print / PDF</button>
-                <button type="button" onClick={downloadCertificate} className="btn-primary !px-3 !py-1.5 text-xs">Download certificate (PNG)</button>
+                <button type="button" onClick={copyUrl} className="btn-ghost !px-3 !py-1.5 text-xs">{copied ? t('passport.copied') : t('passport.copyLink')}</button>
+                <button type="button" onClick={() => window.print()} className="btn-ghost !px-3 !py-1.5 text-xs">{t('verify.print')}</button>
+                <button type="button" onClick={downloadCertificate} className="btn-primary !px-3 !py-1.5 text-xs">{t('verify.download')}</button>
               </div>
             </div>
           </>

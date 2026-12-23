@@ -1,6 +1,6 @@
 ﻿'use client';
 import Link from 'next/link';
-import { useT } from '@/lib/i18n';
+import { useLocalize, useT } from '@/lib/i18n';
 import { useAppSelector } from '@/store/hooks';
 
 const academies = [
@@ -26,6 +26,7 @@ const steps = [
 
 export default function Landing() {
   const t = useT();
+  const loc = useLocalize();
   const { user } = useAppSelector((s) => s.auth);
 
   return (
@@ -45,7 +46,7 @@ export default function Landing() {
                 </>
               )}
             </div>
-            <p className="mt-4 text-sm text-white/60">For high school students. English and Kinyarwanda. Works on slow connections.</p>
+            <p className="mt-4 text-sm text-white/60">{t('hero.audience')}</p>
           </div>
 
           <div className="self-center">
@@ -58,15 +59,15 @@ export default function Landing() {
                 <p className="text-4xl font-black text-sun">100%</p>
               </div>
             </Link>
-            <p className="mt-4 text-center text-xs text-white/50">Sample record · click to preview verification</p>
+            <p className="mt-4 text-center text-xs text-white/50">{t('hero.sample')}</p>
           </div>
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14">
-        <h2 className="max-w-2xl text-3xl font-extrabold">Completing a lesson is not the same as being able to do it</h2>
+        <h2 className="max-w-2xl text-3xl font-extrabold">{t('land.proofTitle')}</h2>
         <p className="mt-3 max-w-2xl text-ink-soft">
-          Most platforms record that you watched a video. DigiForge records what you can actually do, with the evidence to back it up.
+          {t('land.proofSub')}
         </p>
         <ol className="mt-8 grid gap-4 md:grid-cols-5">
           {steps.map(([title, text]) => (
@@ -80,13 +81,13 @@ export default function Landing() {
 
       <section className="border-y border-brand-navy/15 bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="text-3xl font-extrabold">Ten academies across four progression levels</h2>
+          <h2 className="text-3xl font-extrabold">{t('land.academiesTitle')}</h2>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {academies.map((a) => (
-              <article key={a.title} className="card-stamp bg-paper">
+              <article key={loc(a.title)} className="card-stamp bg-paper">
                 <h3 className="mt-3 text-lg font-extrabold leading-snug">{a.title}</h3>
-                <p className="text-sm font-semibold text-blueprint">{a.level}</p>
-                <p className="mt-3 text-sm text-ink-soft">Mission: {a.mission}</p>
+                <p className="text-sm font-semibold text-blueprint">{loc(a.level)}</p>
+                <p className="mt-3 text-sm text-ink-soft">Mission: {loc(a.mission)}</p>
               </article>
             ))}
           </div>
@@ -95,16 +96,16 @@ export default function Landing() {
 
       <section className="mx-auto grid max-w-6xl gap-6 px-4 py-14 md:grid-cols-3">
         <div>
-          <h3 className="text-xl font-extrabold">A coach that teaches</h3>
-          <p className="mt-2 text-ink-soft">The Forge coach gives hints in steps and explains your mistakes. It never decides your score, and its answers are always labelled.</p>
+          <h3 className="text-xl font-extrabold">{t('land.coachTitle')}</h3>
+          <p className="mt-2 text-ink-soft">{t('land.coachText')}</p>
         </div>
         <div>
-          <h3 className="text-xl font-extrabold">Built for real connections</h3>
-          <p className="mt-2 text-ink-soft">Lightweight pages, no downloaded fonts, work saved as you type, and lessons you can reopen offline.</p>
+          <h3 className="text-xl font-extrabold">{t('land.connTitle')}</h3>
+          <p className="mt-2 text-ink-soft">{t('land.connText')}</p>
         </div>
         <div>
-          <h3 className="text-xl font-extrabold">Made for teachers too</h3>
-          <p className="mt-2 text-ink-soft">See who is stuck and which parts of a mission students miss most, then teach to the gap.</p>
+          <h3 className="text-xl font-extrabold">{t('land.teacherTitle')}</h3>
+          <p className="mt-2 text-ink-soft">{t('land.teacherText')}</p>
         </div>
       </section>
 
@@ -113,7 +114,7 @@ export default function Landing() {
           <div>
             <p className="text-lg font-extrabold text-white">DigiForge Africa</p>
             <p className="mt-1 max-w-sm text-sm text-white/75">
-              Practical digital skills, interactive missions, and verifiable credentials for African high school students.
+              {t('land.footerSub')}
             </p>
           </div>
           <nav aria-label="Footer navigation" className="flex flex-wrap gap-6 text-sm font-semibold">
