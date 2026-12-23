@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import AuthGuard from '@/components/AuthGuard';
 import { ErrorBox, PageShell, ProgressBar } from '@/components/ui';
+import { useLocalize, useT } from '@/lib/i18n';
 import { errorMessage, useTeacherMissionsQuery, useTeacherStudentsQuery } from '@/store/api';
 import { useAppSelector } from '@/store/hooks';
 
