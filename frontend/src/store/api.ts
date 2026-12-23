@@ -92,9 +92,6 @@ export const api = createApi({
       query: () => ({ url: '/progress/note', method: 'DELETE' }),
       invalidatesTags: ['Progress'],
     }),
-      query: () => '/teacher/missions',
-      providesTags: ['Teacher'],
-    }),
   }),
 });
 
