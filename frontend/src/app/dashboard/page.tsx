@@ -18,7 +18,14 @@ function Stat({ value, label }: { value: string | number; label: string }) {
 function Dashboard() {
   const t = useT();
   const user = useAppSelector((s) => s.auth.user);
-  const { data, isLoading, error } = useProgressQuery();
+  const { data, isLoading, error, refetch } = useProgressQuery();
+  const token = useAppSelector((s) => s.auth.token);
+  const note = (data as typeof data & { teacherNote?: { message: string; from: string; missionId?: string } | null })?.teacherNote;
+  async function dismissNote() {
+    const base = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
+    await fetch(`${base}/progress/note`, { method: 'DELETE', headers: token ? { Authorization: `Bearer ${token}` } : {} });
+    refetch();
+  }
 
   return (
     <PageShell>
@@ -35,6 +42,19 @@ function Dashboard() {
             <Stat value={data.stats.streakDays} label={t('dash.streak')} />
             <Stat value={`${data.stats.progressPercent}%`} label={t('dash.progress')} />
           </div>
+
+          {note && (
+            <section className="card-stamp mt-8 flex flex-wrap items-center justify-between gap-4 bg-blueprint-light">
+              <div>
+                <h2 className="text-xs font-bold text-blueprint">Message from {note.from}</h2>
+                <p className="mt-1 font-semibold text-ink">{note.message}</p>
+              </div>
+              <div className="flex gap-2">
+                {note.missionId && <Link href={`/missions/${note.missionId}`} className="btn-primary !py-1.5 text-xs">Open mission</Link>}
+                <button type="button" onClick={dismissNote} className="btn-ghost !py-1.5 text-xs">Dismiss</button>
+              </div>
+            </section>
+          )}
 
           {data.recommended && (
             <section className="card-stamp mt-8 flex flex-wrap items-center justify-between gap-4 bg-sun-light">

@@ -18,7 +18,7 @@ An AI-assisted, evidence-based digital skills platform for African high school s
 |---|---|
 | Register / login, JWT, roles (student, teacher, admin) | Done |
 | Student dashboard: missions, skills, streak, progress, recommended next step, skill gaps | Done |
-| 4 academies, 12 lessons, 4 interactive missions (code, spreadsheet, evidence check, phishing simulation) | Done |
+| 10 academies (Foundation, Beginner, Intermediate, Advanced), 24 lessons, 10 interactive missions (code, spreadsheet, evidence check, phishing simulation) | Done |
 | Deterministic assessment with per-item feedback and attempts | Done |
 | **Forge AI coach**: staged hints, explains mistakes, AI-labelled, never grades | Done (external AI API or built-in fallback) |
 | **Skills Passport** + public verification page (`/verify/<code>`) | Done |

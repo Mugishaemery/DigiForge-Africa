@@ -1,6 +1,6 @@
 ﻿'use client';
 import Link from 'next/link';
-import { useParams } from 'next/navigation';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import AuthGuard from '@/components/AuthGuard';
 import { ErrorBox, PageShell, taskLabel } from '@/components/ui';
 import { useT } from '@/lib/i18n';
@@ -9,15 +9,25 @@ import { errorMessage, useAcademiesQuery, useAcademyQuery } from '@/store/api';
 function AcademyView() {
   const t = useT();
   const { slug } = useParams<{ slug: string }>();
+  const router = useRouter();
   const { data, isLoading, error } = useAcademyQuery(slug);
   const { data: all } = useAcademiesQuery();
+  const searchParams = useSearchParams();
+  const selectedLevel = searchParams.get('level') || 'All';
+  const levels = ['All', 'Foundation', 'Beginner', 'Intermediate', 'Advanced'];
 
   return (
     <PageShell>
       {all && (
         <div className="mb-6 flex flex-wrap gap-2" role="tablist" aria-label="Academies">
-          {all.academies.map((a) => (
-            <Link key={a.slug} href={`/academies/${a.slug}`} className={`rounded-md border-2 border-ink px-3 py-1.5 text-sm font-bold ${a.slug === slug ? 'bg-ink text-white' : 'bg-white hover:bg-blueprint-light'}`}>
+          {levels.map((lvl) => (
+            <button key={lvl} type="button" onClick={() => { const first = all.academies.find((x) => lvl === 'All' || x.level === lvl) || all.academies[0]; router.push('/academies/' + first.slug + (lvl === 'All' ? '' : '?level=' + lvl)); }} className={`rounded-md border border-ink px-2.5 py-1 text-xs font-bold ${selectedLevel === lvl ? 'bg-blueprint text-white' : 'bg-white text-ink hover:bg-blueprint-light'}`}>
+              {lvl}
+            </button>
+          ))}
+          <span className="w-full" />
+          {all.academies.filter((a) => selectedLevel === 'All' || a.level === selectedLevel ).map((a) => (
+            <Link key={a.slug} href={`/academies/${a.slug}${selectedLevel === 'All' ? '' : '?level=' + selectedLevel}`} className={`rounded-md border-2 border-ink px-3 py-1.5 text-sm font-bold ${a.slug === slug ? 'bg-ink text-white' : 'bg-white hover:bg-blueprint-light'}`}>
               {a.title.split(' &')[0]}
             </Link>
           ))}
@@ -28,7 +38,8 @@ function AcademyView() {
       {data && (
         <>
           <header>
-            <h1 className="text-3xl font-extrabold">{data.academy.title}</h1>
+            <p className="text-xs font-bold text-blueprint">{data.academy.level}</p>
+            <h1 className="mt-1 text-3xl font-extrabold">{data.academy.title}</h1>
             <p className="mt-1 max-w-2xl text-ink-soft">{data.academy.description}</p>
           </header>
 

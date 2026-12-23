@@ -4,54 +4,16 @@ import { useT } from '@/lib/i18n';
 import { useAppSelector } from '@/store/hooks';
 
 const academies = [
-  {
-    title: 'Code & Computational Thinking',
-    tag: 'Learn to build',
-    mission: 'Fix the Broken Code',
-    icon: (
-      <svg className="h-7 w-7 text-blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <polyline points="16 18 22 12 16 6" />
-        <polyline points="8 6 2 12 8 18" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Digital Productivity',
-    tag: 'Learn to work',
-    mission: 'School Budget Challenge',
-    icon: (
-      <svg className="h-7 w-7 text-blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="3" y="3" width="18" height="18" rx="2" />
-        <line x1="3" y1="9" x2="21" y2="9" />
-        <line x1="9" y1="21" x2="9" y2="9" />
-      </svg>
-    ),
-  },
-  {
-    title: 'AI & Emerging Technology',
-    tag: 'Learn to think',
-    mission: 'Fact or Fiction?',
-    icon: (
-      <svg className="h-7 w-7 text-blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <rect x="9" y="9" width="6" height="6" />
-        <line x1="9" y1="1" x2="9" y2="4" />
-        <line x1="15" y1="1" x2="15" y2="4" />
-        <line x1="9" y1="20" x2="9" y2="23" />
-        <line x1="15" y1="20" x2="15" y2="23" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Cybersecurity & Digital Citizenship',
-    tag: 'Learn to protect',
-    mission: 'Spot the Phishing Message',
-    icon: (
-      <svg className="h-7 w-7 text-blueprint" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
-      </svg>
-    ),
-  },
+  { title: 'Digital Productivity', level: 'Foundation', mission: 'School Budget Challenge' },
+  { title: 'Cybersecurity & Digital Citizenship', level: 'Foundation', mission: 'Spot the Phishing Message' },
+  { title: 'Code & Computational Thinking', level: 'Beginner', mission: 'Fix the Broken Code' },
+  { title: 'AI & Emerging Technology', level: 'Beginner', mission: 'Fact or Fiction?' },
+  { title: 'Digital Communication & Online Etiquette', level: 'Beginner', mission: 'Student Group Chat Triage' },
+  { title: 'Data & Digital Research', level: 'Intermediate', mission: 'District Rainfall Data Summary' },
+  { title: 'Web & Digital Systems', level: 'Intermediate', mission: 'Fix the Registration Validator' },
+  { title: 'Digital Design & Accessibility', level: 'Intermediate', mission: 'Poster & UI Accessibility Review' },
+  { title: 'Digital Entrepreneurship & E-Commerce', level: 'Advanced', mission: 'Student Startup Profit Model' },
+  { title: 'Cloud Collaboration & Version Control', level: 'Advanced', mission: 'Production Release Security Audit' },
 ];
 
 const steps = [
@@ -118,13 +80,12 @@ export default function Landing() {
 
       <section className="border-y-2 border-ink bg-white">
         <div className="mx-auto max-w-6xl px-4 py-14">
-          <h2 className="text-3xl font-extrabold">Four academies, one mission each to start</h2>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <h2 className="text-3xl font-extrabold">Ten academies across four progression levels</h2>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {academies.map((a) => (
               <article key={a.title} className="card-stamp bg-paper">
-                <div aria-hidden>{a.icon}</div>
                 <h3 className="mt-3 text-lg font-extrabold leading-snug">{a.title}</h3>
-                <p className="text-sm font-semibold text-blueprint">{a.tag}</p>
+                <p className="text-sm font-semibold text-blueprint">{a.level}</p>
                 <p className="mt-3 text-sm text-ink-soft">Mission: {a.mission}</p>
               </article>
             ))}

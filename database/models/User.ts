@@ -5,6 +5,7 @@ const userSchema = new Schema(
     name: { type: String, required: true, trim: true, maxlength: 80 },
     email: { type: String, required: true, unique: true, lowercase: true, trim: true },
     passwordHash: { type: String, required: true, select: false },
+    teacherNote: { type: { message: String, from: String, missionId: String, sentAt: Date }, default: undefined },
     role: { type: String, enum: ['student', 'teacher', 'admin'], default: 'student' },
     preferredLanguage: { type: String, enum: ['en', 'rw'], default: 'en' },
   },

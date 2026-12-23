@@ -25,19 +25,25 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-30 border-b-2 border-ink bg-white">
       <nav className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-5 gap-y-2 px-4 py-3" aria-label="Main">
-        <Link href={user ? '/dashboard' : '/'} className="flex items-center gap-2 text-lg font-extrabold">
+        <Link href="/" className="flex items-center gap-2 text-lg font-extrabold">
           <span aria-hidden className="grid h-8 w-8 place-items-center rounded-md bg-ink text-sun">D</span>
           DigiForge <span className="font-medium text-ink-soft">Africa</span>
         </Link>
 
         <div className="flex flex-1 flex-wrap items-center gap-x-4 gap-y-1 text-sm font-semibold">
-          {user && (
+          {user && !isTeacher && (
             <>
               <Link href="/dashboard" className="hover:text-blueprint">{t('nav.dashboard')}</Link>
               <Link href="/academies/code" className="hover:text-blueprint">{t('nav.academies')}</Link>
               <Link href="/passport" className="hover:text-blueprint">{t('nav.passport')}</Link>
               <Link href="/coach" className="hover:text-blueprint">{t('nav.coach')}</Link>
-              {isTeacher && <Link href="/teacher" className="hover:text-blueprint">{t('nav.teacher')}</Link>}
+            </>
+          )}
+          {user && isTeacher && (
+            <>
+              <Link href="/teacher" className="hover:text-blueprint">{t('nav.teacher')}</Link>
+              <Link href="/academies/code" className="hover:text-blueprint">{t('nav.academies')}</Link>
+              <Link href="/coach" className="hover:text-blueprint">{t('nav.coach')}</Link>
             </>
           )}
         </div>

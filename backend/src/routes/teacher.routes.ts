@@ -1,4 +1,4 @@
-import { Router } from 'express';
+﻿import { Router } from 'express';
 import { requireAuth, requireRole } from '../middleware/auth';
 import { Mission } from '../models/Mission';
 import { SkillRecord } from '../models/SkillRecord';
@@ -89,6 +89,61 @@ router.get(
         };
       }),
     });
+  }),
+);
+
+router.get(
+  '/students/:id',
+  asyncHandler(async (req, res) => {
+    const [student, attempts, skills] = await Promise.all([
+      User.findById(req.params.id).select('name email').lean(),
+      Submission.find({ student: req.params.id })
+        .populate('mission', 'title skill')
+        .sort({ createdAt: -1 })
+        .limit(10)
+        .lean(),
+      SkillRecord.find({ student: req.params.id }).select('skill score verifyCode').lean(),
+    ]);
+    if (!student) {
+      res.status(404).json({ message: 'Student not found' });
+      return;
+    }
+    res.json({
+      student: { id: String(student._id), name: student.name, email: student.email },
+      skills,
+      attempts: attempts.map((a) => ({
+        id: String(a._id),
+        missionId: String((a.mission as { _id?: unknown })?._id ?? a.mission),
+        missionTitle: (a.mission as { title?: string })?.title ?? 'Mission',
+        score: a.score,
+        passed: a.passed,
+        createdAt: a.createdAt,
+        missed: (a.feedback ?? []).filter((f: { correct?: boolean | null }) => !f.correct).map((f: { label?: string | null; message?: string | null }) => f.label + ': ' + f.message),
+      })),
+    });
+  }),
+);
+
+router.post(
+  '/students/:id/note',
+  asyncHandler(async (req, res) => {
+    const message = String(req.body?.message ?? '').trim().slice(0, 500);
+    const missionId = req.body?.missionId ? String(req.body.missionId) : undefined;
+    if (!message) {
+      res.status(400).json({ message: 'Note message is required' });
+      return;
+    }
+    const teacher = await User.findById(req.user!.id).select('name').lean();
+    const updated = await User.findByIdAndUpdate(
+      req.params.id,
+      { $set: { teacherNote: { message, from: teacher?.name ?? 'Teacher', missionId, sentAt: new Date() } } },
+      { new: true },
+    ).select('teacherNote').lean();
+    if (!updated) {
+      res.status(404).json({ message: 'Student not found' });
+      return;
+    }
+    res.json({ teacherNote: updated.teacherNote });
   }),
 );
 

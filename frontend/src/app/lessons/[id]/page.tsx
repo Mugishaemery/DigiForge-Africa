@@ -7,10 +7,13 @@ import LessonBlocks from '@/components/LessonBlocks';
 import { ErrorBox, PageShell } from '@/components/ui';
 import { useT } from '@/lib/i18n';
 import { errorMessage, useCompleteLessonMutation, useLessonQuery } from '@/store/api';
+import { useAppSelector } from '@/store/hooks';
 
 function LessonView() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
+  const role = useAppSelector((s) => s.auth.user?.role);
+  const isTeacher = role === 'teacher' || role === 'admin';
   const { data, isLoading, error } = useLessonQuery(id);
   const [complete, { isLoading: completing, error: completeError }] = useCompleteLessonMutation();
 
@@ -35,7 +38,9 @@ function LessonView() {
             <div className="mt-6"><LessonBlocks blocks={data.lesson.blocks} /></div>
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              {data.completed ? (
+              {isTeacher ? (
+                <span className="badge">Teacher preview · student completion disabled</span>
+              ) : data.completed ? (
                 <span className="badge !border-leaf !bg-leaf-light !px-3 !py-1.5 !text-leaf">✓ {t('common.completed')}</span>
               ) : (
                 <button className="btn-dark" disabled={completing} onClick={() => complete(id)}>{t('common.markComplete')}</button>

@@ -45,7 +45,7 @@ function PassportView() {
           {data.records.map((r) => (
             <li key={r.id} className="rotate-[-0.6deg] rounded-lg border-4 border-ink bg-white p-5 shadow-stamp odd:rotate-[0.6deg]">
               <div className="flex items-start justify-between gap-2">
-                <p className="text-sm font-bold text-ink-soft"><span aria-hidden>{r.academy.icon}</span> {r.academy.title}</p>
+                <p className="text-sm font-bold text-ink-soft">{r.academy.title}</p>
                 <p className="text-3xl font-black text-leaf">{r.score}%</p>
               </div>
               <h2 className="mt-2 text-xl font-extrabold">{r.skill}</h2>

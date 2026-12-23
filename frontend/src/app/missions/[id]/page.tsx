@@ -24,7 +24,9 @@ const workspaces: Record<TaskType, ComponentType<MissionProps>> = {
 function MissionView() {
   const t = useT();
   const { id } = useParams<{ id: string }>();
-  const userId = useAppSelector((s) => s.auth.user?.id);
+  const user = useAppSelector((s) => s.auth.user);
+  const userId = user?.id;
+  const isTeacher = user?.role === 'teacher' || user?.role === 'admin';
   const { data, isLoading, error } = useMissionQuery(id);
   const [submit, { isLoading: submitting }] = useSubmitMissionMutation();
   const [result, setResult] = useState<SubmitResult | null>(null);
@@ -78,8 +80,8 @@ function MissionView() {
                 key={round}
                 config={m.config}
                 draftKey={`df_draft_${userId}_${id}`}
-                disabled={submitting}
-                submitLabel={submitting ? t('common.loading') : t('common.submit')}
+                disabled={submitting || isTeacher}
+                submitLabel={isTeacher ? 'Teacher preview only' : submitting ? t('common.loading') : t('common.submit')}
                 onSubmit={onSubmit}
               />
               {submitError && <div className="mt-3"><ErrorBox message={submitError} /></div>}
