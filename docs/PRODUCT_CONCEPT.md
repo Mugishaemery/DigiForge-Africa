@@ -1,3 +1,5 @@
+![DigiForge Africa](assets/hero-banner.svg)
+
 ﻿# DigiForge Africa — Product Concept & Employability Vision
 
 ## 1. Purpose & Core Vision

@@ -1,8 +1,18 @@
-﻿# DigiForge Africa: Learn. Build. Prove.
+<div align="center">
 
-An AI-assisted, evidence-based digital skills platform for African high school students. Instead of recording that a student *finished a lesson*, DigiForge records what the student can *actually do*: the **Proof-of-Skill Learning System**.
+![DigiForge Africa Hero Banner](docs/assets/hero-banner.svg)
 
-**Category:** EdTech / AI / Digital Skills · **Stack:** Next.js, TypeScript, Tailwind CSS, Redux Toolkit, Node.js, Express.js, MongoDB (Mongoose)
+![Next.js 14](https://shields.io)
+![TypeScript](https://shields.io)
+![Express & Node](https://shields.io)
+![MongoDB](https://shields.io)
+![Bilingual EN/RW](https://shields.io)
+
+**An AI-assisted, evidence-based digital skills platform connecting Learning → Practical Experience → Employability for African youth.**
+
+</div>
+
+---
 
 ## 1. Purpose & Vision: Learning → Practical Experience → Employability
 
