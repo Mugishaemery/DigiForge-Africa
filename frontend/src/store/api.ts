@@ -79,7 +79,19 @@ export const api = createApi({
       query: () => '/teacher/students',
       providesTags: ['Teacher'],
     }),
-    teacherMissions: b.query<{ missions: TeacherMission[] }, void>({
+    teacherMissions: b.query<{ missions: TeacherMission[] }, void>({ query: () => '/teacher/missions', providesTags: ['Teacher'] }),
+    teacherStudent: b.query<{
+      student: { id: string; name: string; email: string };
+      skills: { skill: string; score: number; verifyCode: string }[];
+      attempts: { id: string; missionId: string; missionTitle: string; score: number; passed: boolean; createdAt: string; missed: string[] }[];
+    }, string>({ query: (id) => `/teacher/students/${id}`, providesTags: ['Teacher'] }),
+    sendTeacherNote: b.mutation<{ ok: boolean }, { studentId: string; message: string; missionId?: string }>({
+      query: ({ studentId, ...body }) => ({ url: `/teacher/students/${studentId}/note`, method: 'POST', body }),
+    }),
+    dismissTeacherNote: b.mutation<{ ok: boolean }, void>({
+      query: () => ({ url: '/progress/note', method: 'DELETE' }),
+      invalidatesTags: ['Progress'],
+    }),
       query: () => '/teacher/missions',
       providesTags: ['Teacher'],
     }),
