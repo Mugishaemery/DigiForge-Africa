@@ -1,0 +1,30 @@
+﻿<svg xmlns="http://w3.org" viewBox="0 0 880 210" width="100%" role="img" aria-label="DigiForge Africa Vision Pipeline">
+  <rect width="880" height="210" rx="14" fill="#0D1B2A"/>
+  <text x="440" y="34" fill="#F59E0B" font-family="system-ui, sans-serif" font-size="13" font-weight="800" text-anchor="middle" letter-spacing="1.5">DIGIFORGE AFRICA · CORE VISION PIPELINE</text>
+  <line x1="265" y1="112" x2="325" y2="112" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </line>
+  <polygon points="325,106 337,112 325,118" fill="#F59E0B"/>
+  <line x1="545" y1="112" x2="605" y2="112" stroke="#1D4ED8" stroke-width="3" stroke-dasharray="6 6">
+    <animate attributeName="stroke-dashoffset" from="24" to="0" dur="1.2s" repeatCount="indefinite"/>
+  </line>
+  <polygon points="605,106 617,112 605,118" fill="#F59E0B"/>
+  <rect x="35" y="58" width="230" height="112" rx="10" fill="#16263A" stroke="#1D4ED8" stroke-width="2"/>
+  <text x="55" y="88" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">1. Learning</text>
+  <text x="55" y="114" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">10 Academies · 4 Skill Levels</text>
+  <text x="55" y="134" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">EN / RW · Offline-Ready</text>
+  <rect x="55" y="148" width="185" height="6" rx="3" fill="#0D1B2A"/>
+  <rect x="55" y="148" width="60" height="6" rx="3" fill="#F59E0B">
+    <animate attributeName="width" values="40;185;40" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <rect x="337" y="58" width="210" height="112" rx="10" fill="#16263A" stroke="#F59E0B" stroke-width="2"/>
+  <text x="355" y="88" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="15" font-weight="800">2. Practical Experience</text>
+  <text x="355" y="114" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Code, Sheets, AI &amp; Security</text>
+  <text x="355" y="134" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Forge AI Coach (3-Level Hints)</text>
+  <text x="355" y="152" fill="#F59E0B" font-family="monospace" font-size="11" font-weight="700">RUBRIC GRADED</text>
+  <rect x="617" y="58" width="228" height="112" rx="10" fill="#16263A" stroke="#22C55E" stroke-width="2"/>
+  <text x="635" y="88" fill="#FFFFFF" font-family="system-ui, sans-serif" font-size="16" font-weight="800">3. Employability</text>
+  <text x="635" y="114" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">Verified Skills Passport</text>
+  <text x="635" y="134" fill="#CBD5E1" font-family="system-ui, sans-serif" font-size="12">QR Code + PDF/PNG Export</text>
+  <text x="635" y="153" fill="#4ADE80" font-family="monospace" font-size="11" font-weight="700">ID: DF-FORGE26 · VERIFIED</text>
+</svg>

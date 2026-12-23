@@ -4,13 +4,24 @@ An AI-assisted, evidence-based digital skills platform for African high school s
 
 **Category:** EdTech / AI / Digital Skills · **Stack:** Next.js, TypeScript, Tailwind CSS, Redux Toolkit, Node.js, Express.js, MongoDB (Mongoose)
 
-## 1. Overview
+## 1. Purpose & Vision: Learning → Practical Experience → Employability
 
-**Problem.** Students meet digital technology but rarely practise the skills: documents and spreadsheets, programming basics, spotting scams, using AI responsibly, solving problems with computational thinking.
+DigiForge Africa is an AI-powered digital skills and practical learning platform built to help African youth develop **market-ready technology skills**, gain **hands-on practical experience**, and become **employable**.
 
-**Solution.** Short lessons, then interactive missions in simulated environments. Work is assessed against clear rubrics, students get feedback and a staged-hint AI coach, and each pass becomes a verifiable record in a **Skills Passport**.
+![DigiForge Africa Vision Pipeline](docs/assets/vision-pipeline.svg)
 
-**Users.** Students (learn, practise, build a passport), teachers (see progress and learning gaps), administrators (role exists; content tooling is future work).
+**The Problem.** Traditional education often stops at theory, leaving young people with:
+- Limited access to quality, structured digital skills training.
+- A gap between classroom theory and real workplace requirements.
+- Insufficient opportunities to practise real-world technical tasks.
+- Difficulty proving practical competencies to potential employers.
+- Limited access to personalized learning support.
+
+**How DigiForge Africa Solves It.**
+1. **Digital Learning Academies:** 10 academies across 4 levels (*Foundation*, *Beginner*, *Intermediate*, *Advanced*) and 3 specialized career pathways.
+2. **Practical Missions:** 10 simulated workplace tasks (code debugging, spreadsheet formulas, evidence auditing, and phishing simulations) graded deterministically against rubrics.
+3. **AI Learning Coach (Forge):** Staged 3-level hints and skills-gap diagnosis that guide learners without revealing answers or replacing grading.
+4. **Skills Passport:** Tamper-evident credentials with public verification (`/verify/<code>`), scannable QR codes, printable landscape PDFs, and downloadable PNG certificates.
 
 ## 2. Key features
 
@@ -26,6 +37,8 @@ An AI-assisted, evidence-based digital skills platform for African high school s
 | English + Kinyarwanda interface | Basic (UI strings; lesson content is English) |
 | Low-bandwidth/offline: system fonts, gzip, autosaved drafts, service worker, offline banner | Basic |
 | Leaderboards, mission authoring tools, school accounts | Later |
+
+![DigiForge Proof-of-Skill Engine](docs/assets/architecture-flow.svg)
 
 ## 3. Project structure
 
@@ -173,7 +186,7 @@ DigiForge Africa is engineered to scale smoothly as the NextGen Skills program e
 
 ## 11. Future improvements
 
-Teacher-authored missions, class and school accounts, more African languages, shareable verified credentials (PDF/badge), personalised learning paths from skill gaps, full offline sync of submissions, leaderboards, partnerships with industry for real-world challenges.
+Teacher-authored missions, class and school accounts, more African languages, leaderboards, partnerships with industry for real-world challenges.
 
 See `docs/ARCHITECTURE.md` and `docs/DEMO_SCRIPT.md`.
 

@@ -9,6 +9,8 @@ DigiForge Africa connects three outcomes into one continuous pipeline:
 
 > **Learning → Practical Experience → Employability**
 
+![DigiForge Africa Vision Pipeline](assets/vision-pipeline.svg)
+
 A learner acquires a foundational or advanced digital concept, proves that skill through real simulated workplace tasks, and presents tamper-evident, employer-verifiable proof of competency.
 
 ---
@@ -23,6 +25,8 @@ A learner acquires a foundational or advanced digital concept, proves that skill
 ---
 
 ## 3. How DigiForge Africa Solves It (Four Pillars)
+
+![DigiForge Proof-of-Skill Engine](assets/architecture-flow.svg)
 
 | Pillar | Implementation | Employability Outcome |
 |---|---|---|
