@@ -1,4 +1,4 @@
-import crypto from 'node:crypto';
+﻿import crypto from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import { requireAuth } from '../middleware/auth';
@@ -45,7 +45,7 @@ router.get(
       Academy.findById(mission.academy).select('slug title').lean(),
       mission.lesson ? Lesson.findById(mission.lesson).select('title').lean() : null,
       missionStatsForStudent(req.user!.id, [id]),
-      Submission.findOne({ student: oid(req.user!.id), mission: oid(id) }).sort({ createdAt: -1 }).lean(),
+      Submission.findOne({ student: oid(req.user!.id), mission: oid(id) }).select('score passed feedback').sort({ createdAt: -1 }).lean(),
     ]);
     res.json({
       mission: {

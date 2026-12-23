@@ -4,7 +4,8 @@
 
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
-  body { @apply bg-paper text-brand-navy antialiased; }
+  body { @apply overflow-x-hidden bg-paper text-brand-navy antialiased; }
+  pre { @apply max-w-full overflow-x-auto; }
   :focus-visible { @apply outline-none ring-2 ring-brand-blue ring-offset-2; }
 }
 

@@ -102,6 +102,9 @@ export const {
   useCoachMutation,
   useTeacherStudentsQuery,
   useTeacherMissionsQuery,
+  useTeacherStudentQuery,
+  useSendTeacherNoteMutation,
+  useDismissTeacherNoteMutation,
 } = api;
 
 /** Turn an RTK Query error into a readable message. */

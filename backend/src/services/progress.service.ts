@@ -69,7 +69,7 @@ const PATHWAYS = [
 export async function getStudentProgress(studentId: string) {
   const sid = oid(studentId);
   const [academies, lessons, missions, submissions, progress, skillCount] = await Promise.all([
-    Academy.find().sort({ order: 1 }).lean(),
+    Academy.find().select('slug title tagline level order').sort({ order: 1 }).lean(),
     Lesson.find().select('academy title').lean(),
     Mission.find().select('academy lesson title skill order').sort({ order: 1 }).lean(),
     Submission.find({ student: sid }).select('mission score passed feedback createdAt').sort({ createdAt: -1 }).lean(),
@@ -132,7 +132,6 @@ export async function getStudentProgress(studentId: string) {
     return {
       slug: a.slug,
       title: a.title,
-      icon: a.icon,
       tagline: a.tagline,
       level: a.level,
       lessonsTotal,
